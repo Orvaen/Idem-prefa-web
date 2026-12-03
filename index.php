@@ -41,7 +41,7 @@
                 ?>
             </label>
         </p>
-        <p id="login-note" class="login-note">Connectez-vous avec votre compte d’utilisateur du serveur.</p>
+        <p id="login-note" class="login-note">Connectez-vous avec votre compte d'utilisateur du serveur.</p>
     </div>
 </body>
 
