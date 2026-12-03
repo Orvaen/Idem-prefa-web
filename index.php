@@ -34,7 +34,12 @@
 
     <div class="details" id="login-details">
         <p>
-            <label class="control-label"><span translate="yes">Serveur</span>: <b id="server-name">Serveur Idem</b></label>
+            <label class="control-label">
+                <span translate="yes">Serveur</span>:
+                <?php
+                echo "<b id='server-name'>" . htmlspecialchars($_SERVER['SERVER_NAME']) . "</b>";
+                ?>
+            </label>
         </p>
         <p id="login-note" class="login-note">Connectez-vous avec votre compte d’utilisateur du serveur.</p>
     </div>
