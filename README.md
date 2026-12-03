@@ -30,7 +30,7 @@ composer install
 3. Une fois les modules installer lancer via docker :
 
 ```
-docker-compose up -d
+docker compose up -d --build
 ```
 
 > [!NOTE]

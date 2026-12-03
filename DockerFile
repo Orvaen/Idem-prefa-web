@@ -1,7 +1,8 @@
-FROM php:8.2-apache
+FROM php:8.5-apache
 
 # Installer extensions PHP
-RUN docker-php-ext-install gd zip intl mbstring xml opcache
+RUN apt-get update && apt-get install -y libpq-dev \ 
+    && docker-php-ext-install pdo_pgsql
 
 # Copier votre code PHP
 COPY . /var/www/html
