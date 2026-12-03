@@ -35,3 +35,7 @@ docker-compose up -d
 
 > [!NOTE]
 > Le site démare sur http://localhost Chaque modification des fichiers seront visible aprés un simple rechargement de page.
+
+# La politique AI
+
+Toute contribution avec de l'utilisation de l'ia et pas 100% interdite, mais doit respecter les régles inscrites dans [AI_POLICY.md](.github/AI_POLICY.md)

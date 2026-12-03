@@ -1,5 +1,4 @@
 .env
 .lock
 composer.phar
-composer.lock
 vendor
