@@ -1,0 +1,37 @@
+# Idem Prefa
+
+Une application pour idem - Elle permet de faciliter la gestion des affaires, savoir quoi ou qui a fais quoi, commenter certaines actions, et enfin de désigner différents métiers aux personelle atelier.
+
+# Requirements
+
+- [PHP](https://www.php.net/downloads.php)
+- [Composer](https://getcomposer.org/download/)
+- [Docker](https://www.docker.com/products/docker-desktop/)
+- [Git](https://git-scm.com/downloads)
+
+# Comment configurer
+
+1. Cloner le repo :
+
+```
+git clone https://github.com/Orvaen/Idem-prefa-web
+```
+
+2. Récupérer les modules via composer :
+
+```
+cd Idem-prefa-web
+composer install
+```
+
+> [!NOTE]
+> Avant de faire le docker, remplacer le fichier **.env.examples** par **.env**. Et mettais une longue chaines de caractéres.
+
+3. Une fois les modules installer lancer via docker :
+
+```
+docker-compose up -d
+```
+
+> [!NOTE]
+> Le site démare sur http://localhost Chaque modification des fichiers seront visible aprés un simple rechargement de page.

@@ -1,0 +1,19 @@
+services:
+  php:
+    image: php:8.2-apache
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/var/www/html
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: idem
+      POSTGRES_USER: idem
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - donnes:/var/lib/postgresql/data
+volumes:
+  donnes:

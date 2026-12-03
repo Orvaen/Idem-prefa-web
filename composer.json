@@ -1,0 +1,6 @@
+{
+    "require": {
+        "illuminate/database": "^13.45",
+        "robmorgan/phinx": "^0.16.12"
+    }
+}

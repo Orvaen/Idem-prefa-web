@@ -1,0 +1,88 @@
+.contenaire {
+    background-color: white;
+    grid-area: contenaire;
+    box-sizing: border-box;
+
+
+    background: #fff;
+    color: #333;
+    padding-block: 2rem 2rem;
+    padding-inline: 2rem;
+    inline-size: 100%;
+}
+
+#badge {
+    inline-size: 220px;
+    block-size: 80px;
+    grid-area: badge;
+    background-image: url(logo.png);
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.form-control {
+    box-sizing: border-box;
+}
+
+.form-group:not(:first-child) {
+    margin-block-start: 1rem;
+}
+
+.text-label {
+    font-weight: 600;
+    white-space: nowrap;
+    font-size: .875rem;
+    display: flex;
+    align-items: center;
+    min-block-size: 2rem;
+    padding-block: 0 1rem;
+    padding-top: 1rem;
+    padding-inline: 0;
+}
+
+.details {
+    grid-area: details;
+    padding-block: 1.5rem;
+    padding-inline: 3rem;
+    inline-size: 100%;
+    background: #ededed;
+
+    color: #151515;
+    box-sizing: border-box;
+}
+
+
+.btn-primary.login-button {
+    width: 100%;
+    display: flex;
+    border-color: #06c;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+
+    border: 1px solid transparent;
+    white-space: nowrap;
+    padding-block: .375rem;
+    padding-inline: 1rem;
+
+    margin-top: 2rem;
+
+    border-radius: 3px;
+    font-size: inherit;
+    font-weight: 400;
+    user-select: none;
+}
+
+#server-name {
+    font-weight: 700;
+    margin-left: 0.3rem;
+}
+
+.login {
+    background: url(../assets/bg-plain.jpg) no-repeat 50% 0;
+    background-size: cover;
+    block-size: 100%;
+    background-color: #333;
+    display: grid;
+}

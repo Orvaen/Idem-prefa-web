@@ -1,0 +1,10 @@
+FROM php:8.2-apache
+
+# Installer extensions PHP
+RUN docker-php-ext-install gd zip intl mbstring xml opcache
+
+# Copier votre code PHP
+COPY . /var/www/html
+
+# Exposer le port Apache
+EXPOSE 80

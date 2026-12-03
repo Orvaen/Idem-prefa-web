@@ -1,0 +1,93 @@
+@import url(./login.css);
+@import url(./components/btn.css);
+
+
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+input {
+    display: block;
+    inline-size: 100%;
+    padding-block: .25rem;
+    padding-inline: .5rem;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ededed;
+    border-block-end-color: #72767b;
+    border-radius: 1px;
+    transition: border-color .15s ease-in-out;
+    color: #151515;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    margin: 0;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+h1 {
+    font-weight: 400;
+    font-size: 18pt;
+}
+
+label {
+    display: flex;
+}
+
+input:not([type="range" i], [type="checkbox" i], [type="radio" i]) {
+    overflow-clip-margin: 0px !important;
+    overflow: clip !important;
+}
+
+input[type="text" i],
+input[type="password"] {
+    display: block;
+    inline-size: 100%;
+    padding-block: .25rem;
+    padding-inline: .5rem;
+    background-color: #fff;
+    background-image: none;
+    border: 1px solid #ededed;
+    border-block-end-color: #72767b;
+    border-radius: 1px;
+    transition: border-color .15s ease-in-out;
+    color: #151515;
+    outline: 0;
+}
+
+input[type="text" i]:focus,
+input[type="password"]:focus {
+    padding-block-end: calc(.25rem - 1px);
+    border-block-end-width: 2px;
+    border-block-end-color: #06c;
+}
+
+input:-internal-autofill-selected {
+    appearance: menulist-button;
+    background-image: none !important;
+    background-color: light-dark(rgb(232, 240, 254), rgba(70, 90, 126, 0.4)) !important;
+    color: fieldtext !important;
+}
+
+body.login {
+    grid-template-areas:
+        ".  .        .       ."
+        ".  contenaire    badge    ."
+        ".  details    .    ."
+        ".  .        .       .";
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-columns: minmax(0, 1fr) repeat(2, minmax(auto, 34rem)) minmax(0, 1fr);
+    grid-gap: 0 4rem;
+}
+
+::selection {
+    background-color: #14BCF5;
+    color: black;
+}
