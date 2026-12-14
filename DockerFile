@@ -1,9 +1,17 @@
 FROM php:8.5-apache
 
+ENV APACHE_DOCUMENT_ROOT=/var/www/html/public
+
 # Installer extensions PHP
 RUN apt-get update && apt-get install -y libpq-dev \ 
     && docker-php-ext-install pdo_pgsql
 
+# Remplacer le chemin par défaut dans les conf Apache
+RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' \
+    /etc/apache2/sites-available/*.conf \
+    /etc/apache2/apache2.conf \
+    /etc/apache2/conf-available/*.conf
+    
 # Copier votre code PHP
 COPY . /var/www/html
 

@@ -38,7 +38,7 @@ docker compose up -d --build
 
 # Migrations
 
-Afin de mieux gérer les différentes versions du site web, on n'utilisera Les migrations. Pour cela Phinx et parfais.
+Afin de mieux gérer les différentes versions du site web, on n'utilisera Les migrations. Pour cela Phinx est parfais.
 
 - Configurer phinx
 
@@ -60,3 +60,10 @@ vendor/bin/phinx create creertableutilisateurs
 # La politique AI
 
 Toute contribution avec de l'utilisation de l'ia et pas 100% interdite, mais doit respecter les régles inscrites dans [AI_POLICY.md](.github/AI_POLICY.md)
+
+
+# Le sel
+
+Dans les hash des mot de passe, trés souvent on rajoute un seul. depuis la version php 8.0.0 le sel est retirer, aujourd'hui dans la méthode password_hash et rajouter a chaque mot de passe générer.
+
+Source : [DOC php](https://www.php.net/manual/fr/function.password-hash.php)

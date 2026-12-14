@@ -1,6 +1,7 @@
 @import url(./login.css);
+@import url(./not-found.css);
 @import url(./components/btn.css);
-
+@import url(index.css);
 
 html,
 body {
@@ -88,6 +89,6 @@ body.login {
 }
 
 ::selection {
-    background-color: #14BCF5;
+    background-color: #5186ca;
     color: black;
 }

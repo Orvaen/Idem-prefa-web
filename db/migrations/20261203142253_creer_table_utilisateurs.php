@@ -21,7 +21,7 @@ final class CreerTableUtilisateurs extends AbstractMigration
     {
         $this->table('utilisateurs')
             ->addColumn('nom', 'string', ['limit' => 100])
-            ->addColumn('mot_de_passe', 'string')
+            ->addColumn('password_hash', 'string')
             ->addTimestamps()
             ->addIndex(['nom'], ['unique' => true])
             ->create();

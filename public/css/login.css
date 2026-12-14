@@ -23,6 +23,9 @@
 
 .form-control {
     box-sizing: border-box;
+
+    margin-block-start: .35rem;
+
 }
 
 .form-group:not(:first-child) {
@@ -50,6 +53,10 @@
 
     color: #151515;
     box-sizing: border-box;
+}
+
+.details .login-note {
+    margin-block-start: .75rem;
 }
 
 

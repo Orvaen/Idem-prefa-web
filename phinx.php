@@ -3,7 +3,10 @@
 $env = parse_ini_file(__DIR__ . '/.env');
 
 return [
-    'paths' => ['migrations' => 'db/migrations'],
+    'paths' => [
+        'migrations' => 'db/migrations',
+        'seeds' => 'db/seed'
+    ],
     'environments' => [
         'default_environment' => 'development',
         'development' => [
@@ -13,6 +16,7 @@ return [
             'user'    => 'idem',
             'pass'    => $env['POSTGRES_PASSWORD'],
             'port'    => 5432,
+            
         ],
     ],
 ];

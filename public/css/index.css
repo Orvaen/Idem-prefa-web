@@ -1,0 +1,24 @@
+.contenaire-error {
+    display: flex;
+    flex-direction: row;
+    border: 2px solid #c9190b;
+    background-color: #faeae8;
+
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1rem;
+    margin-block-end: 1rem;
+}
+
+.contenaire-error span {
+    color: #c9190b;
+}
+
+.contenaire-error svg {
+    flex-shrink: 0;
+    margin-top: .2rem;
+}
+
+.hidden {
+    display: none;
+}
