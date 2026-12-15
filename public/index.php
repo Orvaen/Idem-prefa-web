@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = strtolower(trim($_POST['nom'] ?? ''));
     $password = $_POST['password'] ?? '';
 
-    $utilisateur = Utilisateur::where('nom', $nom)->first();
+    $utilisateur = Utilisateur::where('identifiant', $nom)->first();
 
     if ($utilisateur == null) {
         $_SESSION['erreure'] = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
@@ -80,7 +80,7 @@ unset($_SESSION['erreure']);
             <!-- User name -->
             <div>
                 <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap">User name</label>
-                <input type="text" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="p.prenom" name="nom"></input>
+                <input type="text" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="p.nom" name="nom"></input>
             </div>
 
             <!-- Password -->
