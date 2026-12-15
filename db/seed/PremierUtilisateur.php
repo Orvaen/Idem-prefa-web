@@ -45,15 +45,15 @@ class PremierUtilisateur extends AbstractSeed
      */
     public function normalize(string $name, string $prenom): string {
         // récupérer la premiére lettre
-        $firstname = str_split($name);
+        $firstname =  mb_substr($prenom, 0, 1);
 
         // enlever les espaces du prenom
-        $lastname_normalize_by_espace = str_replace(' ', '', $$prenom);
+        $lastname_normalize_by_espace = str_replace(' ', '', $name);
 
         // tous mettre en minuscule
-        $lastname = strtolower($lastname_normalize_by_espace);
+        $lastname = mb_strtolower($lastname_normalize_by_espace);
 
-        $identifiant = $firstname[0] . '.' . $lastname;
+        $identifiant = mb_strtolower($firstname[0]) . '.' . $lastname;
 
         return $identifiant;
     }
