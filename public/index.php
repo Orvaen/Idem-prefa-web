@@ -24,10 +24,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $_SESSION['erreure'] = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
         }
-
-        }
-        header('Location: /');
-        exit();
+    }
+    header('Location: /');
+    exit();
 }
 
 $erreure = $_SESSION['erreure'] ?? '';
@@ -77,7 +76,7 @@ unset($_SESSION['erreure']);
             </div>
         <?php endif; ?>
 
-        <form class="not-first:mt-4" method="post">
+        <form id="logi-form" class="not-first:mt-4" method="post">
             <h1 class="my-[.67em] font-display text-[18pt] font-normal">Idem Préfabrication - Login</h1>
             <!-- User name -->
             <div>
@@ -91,8 +90,23 @@ unset($_SESSION['erreure']);
                 <input type="password" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="••••••••••••••••" name="password" />
             </div>
 
-            <button class="mt-8 flex w-full cursor-pointer items-center justify-center rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce">
-                Connexion
+            <button
+                type="submit"
+                id="login-button"
+                class="mt-8 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce disabled:cursor-not-allowed disabled:opacity-70">
+
+                <!-- Spinner -->
+                <span
+                    id="login-spinner"
+                    class="hidden size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                    aria-hidden="true">
+                </span>
+
+                <!-- Texte du bouton -->
+                <span id="login-text" aria-live="polite">
+                    Connexion
+                </span>
+
             </button>
         </form>
     </div>
@@ -107,6 +121,28 @@ unset($_SESSION['erreure']);
 
         <p id="login-note" class="mt-3 mb-4">Connectez-vous avec votre compte d'utilisateur du serveur.</p>
     </div>
+
+
+    <script>
+        const form = document.getElementById('login-form');
+        const button = document.getElementById('login-button');
+        const spinner = document.getElementById('login-spinner');
+        const text = document.getElementById('login-text');
+
+        form.addEventListener('submit', () => {
+            button.disabled = true;
+            spinner.classList.remove('hidden');
+            text.textContent = 'Connexion en cours...';
+            form.setAttribute('aria-busy', 'true');
+        });
+
+        window.addEventListener('pageshow', () => {
+            button.disabled = false;
+            spinner.classList.add('hidden');
+            text.textContent = 'Connexion';
+            form.removeAttribute('aria-busy');
+        });
+    </script>
 </body>
 
 </html>

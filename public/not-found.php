@@ -32,7 +32,7 @@ $adresse = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/');
             La page que vous cherchez n'existe pas ou a été déplacée.
         </p>
 
-        <a class="mt-8 flex w-full cursor-pointer items-center justify-center rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce" href="/">
+        <a class="mt-8 flex w-full cursor-pointer items-center justify-center rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce" href="/dashboard.php">
             Retour à l'accueil
         </a>
     </div>
