@@ -9,7 +9,10 @@ if (!isset($_SESSION['UTILISATEUR_ID'])) {
 require(__DIR__ . '/../bootstrap.php');
 
 use App\Models\Affaire;
+use App\Models\Utilisateur;
+use App\Models\Role;
 
+$user_charger_affaire = Utilisateur::whereHas('role', fn($q) => $q->where('code', Role::CHARGE_D_AFFAIRE))->orderBy('nom')->get();
 $affaires = Affaire::with('chargeAffaire')->orderBy('nom')->get();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -88,9 +91,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <label
                                 for="modal-affaire"
                                 class="flex cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce">
-
                                 Ajouter
-
                             </label>
 
                         </div>
@@ -108,8 +109,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     <?php foreach ($affaires as $affaire): ?>
                         <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]">
-
-
                             <ul class="grid h-12 grid-cols-(--colonnes) items-center border-b border-[#b5b5b5] pl-4 pr-3 ">
                                 <li><?php echo $affaire->nom ?></li>
                                 <li>A valider</li>
@@ -118,9 +117,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 <li></li>
                             </ul>
                         </div>
-
                     <?php endforeach; ?>
-
                 </div>
 
                 <input type="checkbox" id="modal-affaire" class="peer hidden" />
@@ -131,10 +128,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <label for="modal-affaire" class="absolute inset-0 cursor-pointer"></label>
 
                     <!-- Contenu du modal -->
-                    <div class="relative w-[90%] max-w-lg rounded-lg bg-white p-6 shadow-xl">
+                    <div class="relative w-[90%] max-w-lg bg-white p-6 shadow-xl">
 
                         <!-- Header -->
-                        <div class="mb-6 flex items-center justify-between border-b border-gray-200 pb-4">
+                        <div class="mb-6 flex items-center justify-between  pb-4">
 
                             <h1 class="font-display text-xl text-[#333]">
                                 Nouvelle affaire
@@ -178,6 +175,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                     min="1"
                                     placeholder="Identifiant du chargé d'affaire"
                                     class="block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-2 outline-none focus:border-b-primaire" />
+
+                                <div class="flex flex-col">
+                                    <ul>
+                                        <?php foreach ($user_charger_affaire as $user): ?>
+                                            <li data-id="<?= $user->id ?>"><?php echo $user->nom . ' ' . htmlspecialchars($users->prenom) ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                </div>
                             </div>
 
                             <!-- Footer -->
@@ -198,18 +203,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             </div>
 
                         </form>
-
                     </div>
-
-
                 </div>
 
                 <?php
-                if ($affaires->isEmpty()) echo '<div class="font-lato bg-[#fffefe] text-center font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]">
-Aucune affaire trouvée. Veuilliez créé une affaire </div>'
-                ?>
+                if ($affaires->isEmpty()) echo '<div class="font-lato bg-[#fffefe] text-center font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]"> Aucune affaire trouvée. Veuilliez créé une affaire </div>' ?>
         </main>
-
     </div>
 </body>
 
