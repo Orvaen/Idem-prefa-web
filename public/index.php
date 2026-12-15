@@ -76,7 +76,7 @@ unset($_SESSION['erreure']);
             </div>
         <?php endif; ?>
 
-        <form id="logi-form" class="not-first:mt-4" method="post">
+        <form id="login-form" class="not-first:mt-4" method="post">
             <h1 class="my-[.67em] font-display text-[18pt] font-normal">Idem Préfabrication - Login</h1>
             <!-- User name -->
             <div>
@@ -121,7 +121,6 @@ unset($_SESSION['erreure']);
 
         <p id="login-note" class="mt-3 mb-4">Connectez-vous avec votre compte d'utilisateur du serveur.</p>
     </div>
-
 
     <script>
         const form = document.getElementById('login-form');
