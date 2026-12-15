@@ -15,6 +15,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         if (password_verify($password, $utilisateur->password_hash)) {
             $_SESSION["UTILISATEUR_NAME"] = $utilisateur->nom;
+            $_SESSION["UTILISATEUR_PRENOM"] = $utilisateur->prenom;
+            $_SESSION["UTILISATEUR_IDENTIFIANT"] = $utilisateur->identifiant;
             $_SESSION["UTILISATEUR_ID"] = $utilisateur->id;
 
             header('Location: /dashboard.php');

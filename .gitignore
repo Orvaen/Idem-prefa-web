@@ -2,3 +2,4 @@
 .lock
 composer.phar
 vendor
+db/migrations
