@@ -4,9 +4,6 @@ session_start();
 
 use App\Models\Utilisateur;
 
-$erreure = "";
-
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = strtolower(trim($_POST['nom'] ?? ''));
     $password = $_POST['password'] ?? '';
@@ -14,82 +11,99 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $utilisateur = Utilisateur::where('nom', $nom)->first();
 
     if ($utilisateur == null) {
-        $erreure = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
+        $_SESSION['erreure'] = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
     } else {
         if (password_verify($password, $utilisateur->password_hash)) {
-            $_SESSION["UTILISATEUR_NAME"] = $utilisateur->name;
+            $_SESSION["UTILISATEUR_NAME"] = $utilisateur->nom;
             $_SESSION["UTILISATEUR_ID"] = $utilisateur->id;
 
             header('Location: /dashboard.php');
             exit();
         } else {
-            $erreure = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
+            $_SESSION['erreure'] = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
         }
-    }
+
+        }
+        header('Location: /');
+        exit();
 }
 
+$erreure = $_SESSION['erreure'] ?? '';
+unset($_SESSION['erreure']);
 ?>
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="h-full">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idem - Prefa</title>
     <link href="./css/fonts.css" rel="stylesheet" />
-    <link href="./css/main.css" rel="stylesheet" />
     <link href="./assets/cropped-picto-logo-idem-192x192.png" rel="icon" />
+
+    <!-- cdn tailwindcss 4 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --color-primaire: #06c;
+            --color-primaire-fonce: #004080;
+            --color-danger: #c9190b;
+            --font-display: 'Idem Display', system-ui, sans-serif;
+            --font-sans: 'Idem Text', system-ui, sans-serif;
+        }
+    </style>
+
 </head>
 
-<body class="login">
-    <div class="contenaire">
+<body class="grid h-full leading-[normal] bg-[#333] bg-[url(/assets/bg-plain.jpg)] bg-cover bg-top bg-no-repeat gap-x-16 grid-rows-[1fr_auto_auto_1fr] grid-cols-[minmax(0,1fr)_repeat(2,minmax(auto,34rem))_minmax(0,1fr)]">
+    <div class="col-start-2 row-start-2 w-full bg-white p-8 text-[#333]">
         <?php if ($erreure !== ''): ?>
-            <div class="contenaire-error">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14px">
+            <div class="mb-4 flex items-center gap-2 border-2 border-danger bg-[#faeae8] px-4 py-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14px" class="mt-[.2rem] shrink-0">
                     <circle cx="256" cy="256" r="256" fill="#F04444" />
                     <path d="M223 128 C220 91 292 91 289 128 L279 324 C277 356 235 356 233 324 Z" fill="#FFFFFF" />
                     <circle cx="256" cy="389" r="23" fill="#FFFFFF" />
                 </svg>
 
-                <p>
+                <p class="my-4">
                     <?php
-                    echo "<span id='server-error'>" . htmlspecialchars($erreure) . "</span>";
+                    echo "<span id='server-error' class='text-danger'>" . htmlspecialchars($erreure) . "</span>";
                     ?>
 
                 </p>
             </div>
         <?php endif; ?>
 
-        <form class="form-group" method="post">
-            <h1>Idem Préfabrication - Login</h1>
+        <form class="not-first:mt-4" method="post">
+            <h1 class="my-[.67em] font-display text-[18pt] font-normal">Idem Préfabrication - Login</h1>
             <!-- User name -->
             <div>
-                <label class="text-label">User name</label>
-                <input type="text" class="form-control" placeholder="p.prenom" name="nom"></input>
+                <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap">User name</label>
+                <input type="text" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="p.prenom" name="nom"></input>
             </div>
 
             <!-- Password -->
             <div>
-                <label class="text-label">Password</label>
-                <input type="password" class="form-control" placeholder="••••••••••••••••" name="password" />
+                <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap">Password</label>
+                <input type="password" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="••••••••••••••••" name="password" />
             </div>
 
-            <button class="btn-primary login-button">
+            <button class="mt-8 flex w-full cursor-pointer items-center justify-center rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce">
                 Connexion
             </button>
         </form>
     </div>
 
-    <div class="details" id="login-details">
-        <label class="control-label">
+    <div class="col-start-2 row-start-3 w-full bg-[#ededed] px-12 py-6 text-[#151515]" id="login-details">
+        <label class="flex">
             <span translate="yes">Serveur</span>:
             <?php
-            echo "<b id='server-name'>" . htmlspecialchars($_SERVER['SERVER_NAME']) . "</b>";
+            echo "<b id='server-name' class='ml-[.3rem] font-bold'>" . htmlspecialchars($_SERVER['SERVER_NAME']) . "</b>";
             ?>
         </label>
 
-        <p id="login-note" class="login-note">Connectez-vous avec votre compte d'utilisateur du serveur.</p>
+        <p id="login-note" class="mt-3 mb-4">Connectez-vous avec votre compte d'utilisateur du serveur.</p>
     </div>
 </body>
 

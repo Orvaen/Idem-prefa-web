@@ -59,7 +59,6 @@ button,
 select,
 textarea {
     font-family: var(--font-text);
-        margin: 0;
     font-size: inherit;
 }
 
