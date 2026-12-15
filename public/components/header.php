@@ -26,8 +26,10 @@ $COMPLETE_AVATAR_NAME = $avatar_first . '' . $avatar_second[2];
     </button>
 
 
-    <div id="menu-profil" popover
-        class="inset-auto top-14 right-3 w-56 rounded border border-[#ededed] bg-white p-1 shadow-lg">
+    <div id="menu-profil" popover class="inset-auto top-14 right-3 w-56 rounded border border-[#ededed] bg-white p-1 shadow-lg">
+        <p class="text-gray text-xs p-2">
+            <?php echo $_SESSION['UTILISATEUR_ROLE_NOM'] ?>
+        </p>
         <a href="/profil.php" class="block rounded px-3 py-2 hover:bg-black/4">Mon profil</a>
         <form method="post" action="/logout.php">
             <button class="block w-full cursor-pointer rounded px-3 py-2 text-left hover:bg-black/4">

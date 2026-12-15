@@ -34,6 +34,7 @@ class PremierUtilisateur extends AbstractSeed
                     'prenom' => $prenom,
                     'password_hash' => $hash,
                     'identifiant' => $identifiant,
+                    'role_id' => 1, // chargé de production
                 ]
             ])
             ->saveData();

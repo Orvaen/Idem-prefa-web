@@ -5,6 +5,9 @@ if (!isset($_SESSION['UTILISATEUR_ID'])) {
     header('Location: /');
     exit();
 }
+$loginSuccess = $_SESSION['login_success'] ?? false;
+unset($_SESSION['login_success']);
+
 ?>
 
 <!DOCTYPE html>
@@ -61,6 +64,56 @@ if (!isset($_SESSION['UTILISATEUR_ID'])) {
             </div>
         </main>
     </div>
+
+
+    <?php if ($loginSuccess): ?>
+        <div
+            id="login-success-modal"
+            class="absolute bg-white w-80 flex flex-col bottom-0 right-0 px-2 py-4  rounded ">
+
+            <!-- Icône de succès -->
+            <div>
+                <svg
+                    class="size-9 text-green-600"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke-width="2"
+                    stroke="currentColor">
+
+                    <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="m5 12 4 4L19 6" />
+
+                </svg>
+
+                <div class="flex flex-col ">
+                    <h2 class="mb-2 text-xl font-semibold text-[#333]">
+                        Connexion réussie !
+                    </h2>
+
+                    <p class="mb-6 text-sm text-gray-500">
+                        Bienvenue,
+                        <?= htmlspecialchars($_SESSION['UTILISATEUR_PRENOM']) ?>.
+                    </p>
+
+                </div>
+            </div>
+
+            <button
+                type="button"
+                onclick="document.getElementById('login-success-modal').style.display='none'"
+                class="w-full cursor-pointer rounded-[3px] bg-primaire px-4 py-2 text-white hover:bg-primaire-fonce">
+                Continuer
+            </button>
+        </div>
+
+        <script>
+            document.getElementById('login-success-modal').showModal();
+        </script>
+
+    <?php endif; ?>
 
 </body>
 

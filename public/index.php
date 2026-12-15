@@ -18,6 +18,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION["UTILISATEUR_PRENOM"] = $utilisateur->prenom;
             $_SESSION["UTILISATEUR_IDENTIFIANT"] = $utilisateur->identifiant;
             $_SESSION["UTILISATEUR_ID"] = $utilisateur->id;
+            $_SESSION["UTILISATEUR_ROLE"] = $utilisateur->role->code;
+            $_SESSION["UTILISATEUR_ROLE_NOM"] = $utilisateur->role->nom;
+
+            // dire que on ce loge
+            $_SESSION['login_success'] = true;
 
             header('Location: /dashboard.php');
             exit();
