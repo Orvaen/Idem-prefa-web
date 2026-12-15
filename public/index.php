@@ -39,7 +39,7 @@ unset($_SESSION['erreure']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idem - Prefa</title>
-    <link href="./css/fonts.css" rel="stylesheet" />
+    <link href="./css/fonts.php" rel="stylesheet" />
     <link href="./assets/cropped-picto-logo-idem-192x192.png" rel="icon" />
 
     <!-- cdn tailwindcss 4 -->

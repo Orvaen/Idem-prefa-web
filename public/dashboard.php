@@ -15,9 +15,10 @@ if (!isset($_SESSION['UTILISATEUR_ID'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idem - Dashboard</title>
-    <link href="/css/fonts.css" rel="stylesheet" />
-<link href="/css/components/btn.css" rel="stylesheet" />
+    <link href="/css/components/btn.css" rel="stylesheet" />
     <link href="./css/dashboard.css"  rel="stylesheet" />
+    <link href="./css/fonts.php" rel="stylesheet" />
+
 </head>
 
 <body>
