@@ -1,8 +1,6 @@
 <?php
 header("Content-type: text/css; charset=utf-8")
 ?>
-
-
 /* Polices Idem (fontes variables). Licence : assets/fonts/OFL.txt */
 @font-face {
     font-family: 'Idem Display';
@@ -81,4 +79,8 @@ kbd,
 pre,
 samp {
     font-family: var(--font-mono);
+}
+
+::selection {
+    background-color: rgba(90, 150, 220, 0.3);
 }

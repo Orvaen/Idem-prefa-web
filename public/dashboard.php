@@ -22,11 +22,9 @@ if (!isset($_SESSION['UTILISATEUR_ID'])) {
 </head>
 
 <body>
-    <p>
         <?php
-        echo "<b id='utilisateur-name'>" . $_SESSION['UTILISATEUR_NAME'] . "</b>";
+        echo "<b id='utilisateur-name'>" . htmlspecialchars($_SESSION['UTILISATEUR_NAME']) . "</b>";
         ?>
-    </p>
     <form method="post" action="/logout.php">
         <button>Déconnexion</button>
     </form>
