@@ -8,5 +8,5 @@ class Utilisateur extends Model
 {
     protected $table = 'utilisateurs';
     protected $hidden = ['password_hash'];
-    protected $fillable = ['nom', 'password_hash'];
+    protected $fillable = ['nom', 'password_hash', 'prenom', 'identifiant'];
 }
