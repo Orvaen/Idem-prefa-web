@@ -10,9 +10,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $utilisateur = Utilisateur::where('identifiant', $nom)->first();
 
+    // si c la premiére conexion alors c'est a lui de faire son mdp.
     if ($utilisateur == null) {
         $_SESSION['erreure'] = "Vérifier le mot de passe et le nom d'utilisateur. constituer de n.prenom";
     } else {
+        if ($utilisateur->password_hash === null) {
+            $confirmation = $_POST['password_confirm'] ?? null;
+
+            if ($confirmation === null) {
+                // Premier envoi : on redemande avec le champ de confirmation
+                $_SESSION['premiere_connexion'] = $nom;
+                header('Location: /');
+                exit();
+            }
+
+            if ($password !== $confirmation || strlen($password) < 8) {
+                $_SESSION['premiere_connexion'] = $nom;
+                $_SESSION['erreure'] = "Les deux mots de passe doivent être identiques et faire au moins 8 caractères.";
+                header('Location: /');
+                exit();
+            }
+
+            $utilisateur->password_hash = password_hash($password, PASSWORD_DEFAULT);
+            $utilisateur->save();
+        }
+
         if (password_verify($password, $utilisateur->password_hash)) {
             $_SESSION["UTILISATEUR_NAME"] = $utilisateur->nom;
             $_SESSION["UTILISATEUR_PRENOM"] = $utilisateur->prenom;
@@ -36,6 +58,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $erreure = $_SESSION['erreure'] ?? '';
 unset($_SESSION['erreure']);
+
+$premiere_connexion = $_SESSION['premiere_connexion'] ?? '';
+unset($_SESSION['premiere_connexion']);
+
 ?>
 
 <!DOCTYPE html>
@@ -94,6 +120,13 @@ unset($_SESSION['erreure']);
                 <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap">Password</label>
                 <input type="password" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="••••••••••••••••" name="password" />
             </div>
+
+            <!-- Premiére conexion -->
+            <?php if ($premiere_connexion !== ''): ?>
+                <p>Première connexion : choisissez votre mot de passe, puis confirmez-le.</p>
+                <label>Confirmer le mot de passe</label>
+                <input type="password" name="password_confirm" />
+            <?php endif; ?>
 
             <button
                 type="submit"
