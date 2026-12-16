@@ -11,8 +11,29 @@ if ($_SESSION['UTILISATEUR_ROLE'] != 'charge-production') {
 use App\Models\Role;
 use App\Models\Utilisateur;
 
+$q = trim($_GET['q'] ?? '');
+
+$requete = Utilisateur::with('role')->orderBy('id');
+
+if ($q !== '') {
+    $requete->where('nom', 'ilike', '%' . $q . '%');
+}
+
+$users = $requete->get();
 $roles = Role::orderBy('id')->get();
-$users = Utilisateur::with('role')->orderBy('id')->get();
+
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    $nom = $_POST['nom'];
+    $prenom = $_POST['prenom'];
+
+    Utilisateur::create([
+        ''
+    ]);
+
+}
+
+
 // var_dump($users);
 
 ?>
@@ -67,12 +88,15 @@ $users = Utilisateur::with('role')->orderBy('id')->get();
                                     <path stroke-linecap="round" d="m20 20-3.5-3.5" />
                                 </svg>
 
-                                <input
-                                    type="search"
-                                    name="q"
-                                    aria-label="Rechercher une affaire"
-                                    placeholder="Rechercher..."
-                                    class="block h-full w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white py-1 pr-2 pl-8 text-[.875rem] text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out placeholder:text-[#8a8d90] hover:border-b-primaire focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" />
+                                <form method="get">
+                                    <input
+                                        type="search"
+                                        name="q"
+                                        value="<?= htmlspecialchars($q) ?>"
+                                        aria-label="Rechercher une affaire"
+                                        placeholder="Rechercher..."
+                                        class="block h-full w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white py-1 pr-2 pl-8 text-[.875rem] text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out placeholder:text-[#8a8d90] hover:border-b-primaire focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" />
+                                </form>
                             </div>
 
                             <label
@@ -96,12 +120,12 @@ $users = Utilisateur::with('role')->orderBy('id')->get();
 
                     <?php foreach ($users as $user): ?>
                         <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_200px] hover:bg-[#e3e3e3]">
-                                <ul class="grid h-12 grid-cols-(--colonnes) items-center border-[#ededed] border-b pl-4 pr-3 ">
-                                <li><?=  $user->nom ?></li>
-                                <li><?=  $user->prenom ?></li>
+                            <ul class="grid h-12 grid-cols-(--colonnes) items-center border-[#ededed] border-b pl-4 pr-3 ">
+                                <li><?= $user->nom ?></li>
+                                <li><?= $user->prenom ?></li>
                                 <li><?= htmlspecialchars($user->role->nom) ?></li>
-                                <li><?=  $user->identifiant ?></li>
-                                <li><?=  $user->created_at ?></li>
+                                <li><?= $user->identifiant ?></li>
+                                <li><?= $user->created_at ?></li>
                             </ul>
                         </div>
 

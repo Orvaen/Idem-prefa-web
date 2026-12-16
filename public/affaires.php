@@ -42,7 +42,6 @@ $affaires = $requete->with('chargeAffaire')
     ->get();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
     if (isset($_POST['supprimer_id'])) {
         $affaire = Affaire::find((int) $_POST['supprimer_id']);
 
@@ -57,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         Affaire::create(['nom' => $nom, 'charge_affaire_id' => $CHARGER_AFFAIRE]);
     }
+    
     // rediriger
     header('Location: /affaires.php');
     exit();
