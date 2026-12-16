@@ -18,6 +18,7 @@ unset($_SESSION['login_success']);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idem - Dashboard</title>
     <link href="./css/fonts.php" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
 
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
@@ -27,6 +28,7 @@ unset($_SESSION['login_success']);
             --color-danger: #c9190b;
             --font-display: 'Idem Display', system-ui, sans-serif;
             --font-sans: 'Idem Text', system-ui, sans-serif;
+            --font-lato: 'Lato', sans-serif;
         }
     </style>
 </head>
