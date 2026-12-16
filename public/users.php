@@ -1,5 +1,20 @@
 <?php
 session_start();
+
+require(__DIR__ . '/../bootstrap.php');
+
+if ($_SESSION['UTILISATEUR_ROLE'] != 'charge-production') {
+    header('Location: /dashboard.php');
+    exit();
+}
+
+use App\Models\Role;
+use App\Models\Utilisateur;
+
+$roles = Role::orderBy('id')->get();
+$users = Utilisateur::with('role')->orderBy('id')->get();
+// var_dump($users);
+
 ?>
 <!DOCTYPE html>
 <html lang="fr" class="h-full w-full">
@@ -61,7 +76,7 @@ session_start();
                             </div>
 
                             <label
-                                for="modal-affaire"
+                                for="modal-create-users"
                                 class="flex cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-transparent bg-primaire px-4 py-1.5 font-normal whitespace-nowrap text-white select-none hover:bg-primaire-fonce">
                                 Créé un utilisateur
                             </label>
@@ -69,14 +84,113 @@ session_start();
                         </div>
                     </div>
 
-                    <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]">
-                        <ul class="grid h-12 grid-cols-(--colonnes) items-center border-b border-[#b5b5b5] pl-4 pr-3 font-bold">
-                            <li>Nom de l'utilisateur</li>
+                    <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_200px]">
+                        <ul class="grid h-12 grid-cols-(--colonnes) items-center border-b border-[#b5b5b5] pl-4 pr-3 font-bold white-space-nowrap">
+                            <li>Nom</li>
+                            <li class="white-space-nowrap">Prénom</li>
                             <li>Role</li>
                             <li>Identifiant</li>
-                            <li></li>
+                            <li>Créé à</li>
                         </ul>
                     </div>
+
+                    <?php foreach ($users as $user): ?>
+                        <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_200px] hover:bg-[#e3e3e3]">
+                                <ul class="grid h-12 grid-cols-(--colonnes) items-center border-[#ededed] border-b pl-4 pr-3 ">
+                                <li><?=  $user->nom ?></li>
+                                <li><?=  $user->prenom ?></li>
+                                <li><?= htmlspecialchars($user->role->nom) ?></li>
+                                <li><?=  $user->identifiant ?></li>
+                                <li><?=  $user->created_at ?></li>
+                            </ul>
+                        </div>
+
+                    <?php endforeach; ?>
+                </div>
+            </div>
+
+            <input type="checkbox" id="modal-create-users" class="peer/add hidden" />
+
+            <!-- Modal créé un utilisateur -->
+            <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 peer-checked/add:flex">
+                <!-- Fermeture en cliquant sur l'arrière-plan -->
+                <label for="modal-create-users" class="absolute inset-0 cursor-pointer"></label>
+
+                <!-- Contenu du modal -->
+                <div class="relative w-[90%] max-w-lg bg-white p-6 shadow-xl">
+                    <!-- Header -->
+                    <div class="mb-6 flex items-center justify-between  pb-4">
+
+                        <h1 class="font-display text-xl text-[#333]">
+                            Créé un nouvelle utilisateur
+                        </h1>
+
+                        <label
+                            for="modal-create-users"
+                            class="cursor-pointer text-2xl text-gray-500 hover:text-black">
+                            &times;
+                        </label>
+
+                    </div>
+
+                    <!-- Formulaire -->
+                    <form method="post" class="space-y-5">
+                        <div>
+                            <label for="nom" class="mb-2 block text-sm font-semibold">
+                                Nom de l'utilisateur
+                            </label>
+
+                            <input
+                                type="text"
+                                id="nom"
+                                name="nom"
+                                required
+                                placeholder="Nom de l'utilisateur"
+                                class="block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-2 outline-none focus:border-b-primaire" />
+                        </div>
+
+                        <div>
+                            <label for="charge-affaire" class="mb-2 block text-sm font-semibold">
+                                Prénom
+                            </label>
+
+                            <input
+                                type="number"
+                                id="charge-affaire"
+                                name="CHARGER_AFFAIRE"
+                                required
+                                min="1"
+                                placeholder="Identifiant du chargé d'affaire"
+                                class="block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-2 outline-none focus:border-b-primaire" />
+                        </div>
+
+                        <div>
+                            <label for="charge-affaire" class="mb-2 block text-sm font-semibold">
+                                Role
+                            </label>
+
+                            <select name="role_id" class="bg-primaire w-full p-1 text-white rounded ">
+                                <?php foreach ($roles as $role): ?>
+                                    <option value="<?= $role->id ?>"><?= htmlspecialchars($role->nom) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="flex justify-end gap-3 border-t border-gray-200 pt-4">
+                            <label
+                                for="modal-create-users"
+                                class="cursor-pointer rounded-[3px] border border-gray-300 px-4 py-2 hover:bg-gray-100">
+                                Annuler
+                            </label>
+
+                            <button
+                                type="submit"
+                                class="cursor-pointer rounded-[3px] bg-primaire px-4 py-2 text-white hover:bg-primaire-fonce">
+                                Créer l'affaire
+                            </button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </main>
