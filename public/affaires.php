@@ -35,7 +35,7 @@ if ($q !== '') {
 $total = (clone $requete)->count();
 $nb_pages = max(1, (int) ceil($total / $n_page));
 
-$affaires = $requete->with('chargeAffaire')
+$affaires = $requete->with(['chargeAffaire', 'valideePar'])
     ->orderBy('nom')
     ->skip(($page - 1) * $n_page)
     ->take($n_page)
@@ -50,20 +50,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $affaire->delete();
         }
+    } elseif (isset($_POST['valider_id'])) {
+        $affaire = Affaire::find((int) $_POST['valider_id']);
+
+        if ($affaire === null) {
+            $_SESSION['erreure'] = "L'affaire n'a pas été trouvée.";
+        } elseif (!$affaire->estValidee()) {
+            // On retient qui a validé et quand.
+            $affaire->validee_le = date('Y-m-d H:i:s');
+            $affaire->validee_par_id = $_SESSION['UTILISATEUR_ID'];
+            $affaire->save();
+        }
     } else {
         $nom = $_POST['nom'];
         $CHARGER_AFFAIRE = $_POST['CHARGER_AFFAIRE'];
 
         Affaire::create(['nom' => $nom, 'charge_affaire_id' => $CHARGER_AFFAIRE]);
     }
-    
+
     // rediriger
     header('Location: /affaires.php');
     exit();
 }
 
 $DELETE_AFFAIRE = 0;
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'DELETE') {
     // rediriger
@@ -82,20 +92,7 @@ unset($_SESSION['erreure']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Idem - Affaires</title>
-    <link href="./css/fonts.php" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
-
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --color-primaire: #06c;
-            --color-primaire-fonce: #004080;
-            --color-danger: #c9190b;
-            --font-display: 'Idem Display', system-ui, sans-serif;
-            --font-sans: 'Idem Text', system-ui, sans-serif;
-            --font-lato: 'Lato', sans-serif;
-        }
-    </style>
+    <?php include './components/head.php'; ?>
 </head>
 
 <body class="flex bg-[#F6F6F6] flex-1 h-full w-full flex-col">
@@ -120,21 +117,15 @@ unset($_SESSION['erreure']);
                         <div class="w-full"></div>
 
                         <div class="flex gap-2">
-                            <div class="relative  text-[#626262] focus-within:text-primaire  flex items-center">
-                                <!-- Loupe -->
-                                <svg class="pointer-events-none absolute top-1/2 left-2 size-4 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-                                    <circle cx="11" cy="11" r="7" />
-                                    <path stroke-linecap="round" d="m20 20-3.5-3.5" />
-                                </svg>
-
-                                <form method="get" class="flex items-center">
+                            <div class="relative   focus-within:text-primaire  flex items-center">
+                                <form method="get" class="flex items-center  w-80">
                                     <input
                                         type="search"
                                         name="q"
                                         value="<?= htmlspecialchars($q) ?>"
                                         aria-label="Rechercher une affaire"
                                         placeholder="Rechercher..."
-                                        class="block h-full w-80  rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white py-1 pr-2 pl-8 text-[.875rem] text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out placeholder:text-[#8a8d90] hover:border-b-primaire focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" />
+                                        class="btn-primaire" />
                                 </form>
                             </div>
 
@@ -148,7 +139,7 @@ unset($_SESSION['erreure']);
                     </div>
 
                     <div class="bg-[#fffefe]">
-                        <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]">
+                        <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_130px]">
                             <ul class="grid h-12 grid-cols-(--colonnes) items-center border-b border-[#b5b5b5] pl-4 pr-3 font-bold">
                                 <li class="flex items-center">
                                     <svg class="size-6 shrink-0" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
@@ -164,13 +155,41 @@ unset($_SESSION['erreure']);
                         </div>
 
                         <?php foreach ($affaires as $affaire): ?>
-                            <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px] hover:bg-[#e3e3e3]">
+                            <div class="bg-[#fffefe] font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_130px] hover:bg-[#e3e3e3]">
                                 <ul class="grid h-12 grid-cols-(--colonnes) items-center border-[#ededed] border-b pl-4 pr-3 ">
                                     <li><?php echo $affaire->nom ?></li>
-                                    <li>A valider</li>
+                                    <li>
+                                        <?php if ($affaire->estValidee()): ?>
+                                            <span
+                                                class="rounded-full bg-green-100 px-3 py-0.5 text-xs text-green-800"
+                                                title="Validée le <?= $affaire->validee_le->format('d/m/Y à H:i') ?><?= $affaire->valideePar ? ' par ' . htmlspecialchars($affaire->valideePar->prenom . ' ' . $affaire->valideePar->nom) : '' ?>">
+                                                Validée
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="rounded-full bg-amber-100 px-3 py-0.5 text-xs text-amber-800">
+                                                À valider
+                                            </span>
+                                        <?php endif; ?>
+                                    </li>
                                     <li><?php echo $affaire->chargeAffaire->prenom . ' ' . $affaire->chargeAffaire->nom ?></li>
                                     <li>0</li>
-                                    <li>
+                                    <li class="flex items-center gap-2">
+                                        <!-- VALIDER L'AFFAIRE -->
+                                        <?php if (!$affaire->estValidee()): ?>
+                                            <form method="post">
+                                                <input type="hidden" name="valider_id" value="<?= $affaire->id ?>">
+                                                <button
+                                                    type="submit"
+                                                    title="Valider l'affaire"
+                                                    aria-label="Valider l'affaire <?= htmlspecialchars($affaire->nom) ?>"
+                                                    class="flex cursor-pointer items-center justify-center rounded-[3px] border border-transparent bg-green-700 px-4 py-1.5 text-white select-none hover:bg-green-800">
+                                                    <svg class="size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                        <path d="m5 12 4 4L19 6" />
+                                                    </svg>
+                                                </button>
+                                            </form>
+                                        <?php endif; ?>
+
                                         <!-- PUBELLE DELETE AFFAIRE -->
                                         <span data-id="<?= $affaire->id ?>" data-nom="<?= $affaire->nom ?>"></span>
                                         <label
@@ -220,30 +239,30 @@ unset($_SESSION['erreure']);
                     <?php endif; ?>
                 </div>
 
-                <input type="checkbox" id="modal-affaire" class="peer/ajout hidden" />
                 <input type="checkbox" id="modal-delete-affaire" class="peer/suppression hidden" />
 
+                <!-- La case .modal-toggle doit rester juste avant sa .modal -->
+                <input type="checkbox" id="modal-affaire" class="modal-toggle hidden" />
+
                 <!-- Modal Nouvelle affaire -->
-                <div class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 peer-checked/ajout:flex">
+                <div class="modal">
                     <!-- Fermeture en cliquant sur l'arrière-plan -->
                     <label for="modal-affaire" class="absolute inset-0 cursor-pointer"></label>
 
                     <!-- Contenu du modal -->
-                    <div class="relative w-[90%] max-w-lg bg-white p-6 shadow-xl">
+                    <div class="modal-contenu">
                         <!-- Header -->
-                        <div class="mb-6 flex items-center justify-between  pb-4">
-
+                        <header>
                             <h1 class="font-display text-xl text-[#333]">
                                 Nouvelle affaire
                             </h1>
 
                             <label
                                 for="modal-affaire"
-                                class="cursor-pointer text-2xl text-gray-500 hover:text-black">
+                                class="close">
                                 &times;
                             </label>
-
-                        </div>
+                        </header>
 
                         <!-- Formulaire -->
                         <form method="post" class="space-y-5">
@@ -258,30 +277,20 @@ unset($_SESSION['erreure']);
                                     name="nom"
                                     required
                                     placeholder="Nom de l'affaire"
-                                    class="block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-2 outline-none focus:border-b-primaire" />
+                                    class="btn-primaire" />
                             </div>
 
+                            <!-- Charger affaire -->
                             <div>
                                 <label for="charge-affaire" class="mb-2 block text-sm font-semibold">
                                     Chargé d'affaire
                                 </label>
 
-                                <input
-                                    type="number"
-                                    id="charge-affaire"
-                                    name="CHARGER_AFFAIRE"
-                                    required
-                                    min="1"
-                                    placeholder="Identifiant du chargé d'affaire"
-                                    class="block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-2 outline-none focus:border-b-primaire" />
-
-                                <div class="flex flex-col">
-                                    <ul>
-                                        <?php foreach ($user_charger_affaire as $user): ?>
-                                            <li data-id="<?= $user->id ?>"><?php echo $user->nom . ' ' . htmlspecialchars($user->prenom) ?></li>
-                                        <?php endforeach; ?>
-                                    </ul>
-                                </div>
+                                <select name="role_id" class="bg-primaire w-full p-1 text-white rounded ">
+                                    <?php foreach ($user_charger_affaire as $charge): ?>
+                                        <option value="<?= $charge->nom ?>"><?= htmlspecialchars($charge->prenom) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             </div>
 
                             <!-- Footer -->
@@ -349,7 +358,7 @@ unset($_SESSION['erreure']);
                 </div>
 
                 <?php
-                if ($total == 0) echo '<div class="font-lato bg-[#fffefe] p-4 text-gray text-center font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_50px]"> Aucune affaire trouvée. Veuilliez créé une affaire ou vérifier vôtre rechercher </div>' ?>
+                if ($total == 0) echo '<div class="font-lato bg-[#fffefe] p-4 text-gray text-center font-lato text-[.875rem] text-[#050505] [--colonnes:minmax(200px,1fr)_minmax(150px,1fr)_minmax(200px,1fr)_minmax(150px,1fr)_130px]"> Aucune affaire trouvée. Veuilliez créé une affaire ou vérifier vôtre rechercher </div>' ?>
         </main>
     </div>
 

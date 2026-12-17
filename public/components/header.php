@@ -25,9 +25,8 @@ $COMPLETE_AVATAR_NAME = $avatar_first . '' . $avatar_second[2];
         <?php echo $_SESSION['UTILISATEUR_PRENOM'] . ' ' . $_SESSION['UTILISATEUR_NAME'] ?>
     </button>
 
-
     <div id="menu-profil" popover class="inset-auto top-14 right-3 w-56 rounded border border-[#ededed] bg-white p-1 shadow-lg">
-        <p class="text-gray text-xs p-2">
+        <p class="badge-role">
             <?php echo $_SESSION['UTILISATEUR_ROLE_NOM'] ?>
         </p>
         <a href="/profil.php" class="block rounded px-3 py-2 hover:bg-black/4">Mon profil</a>

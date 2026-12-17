@@ -5,6 +5,9 @@ services:
       - "80:80"
     volumes:
       - ./:/var/www/html
+      # vendor reste dans le conteneur (Linux) : le lire à travers Windows est très lent.
+      # Après un "composer require" : docker compose down, docker volume rm idem-web_vendor, puis docker compose up -d --build
+      - vendor:/var/www/html/vendor
   db:
     image: postgres:17
     environment:
@@ -17,3 +20,4 @@ services:
       - donnes:/var/lib/postgresql/data
 volumes:
   donnes:
+  vendor:

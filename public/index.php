@@ -75,17 +75,7 @@ unset($_SESSION['premiere_connexion']);
     <link href="./assets/cropped-picto-logo-idem-192x192.png" rel="icon" />
 
     <!-- cdn tailwindcss 4 -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --color-primaire: #06c;
-            --color-primaire-fonce: #004080;
-            --color-danger: #c9190b;
-            --font-display: 'Idem Display', system-ui, sans-serif;
-            --font-sans: 'Idem Text', system-ui, sans-serif;
-        }
-    </style>
-
+    <?php include './components/head.php'; ?>
 </head>
 
 <body class="grid h-full leading-[normal] bg-[#333] bg-[url(/assets/bg-plain.jpg)] bg-cover bg-top bg-no-repeat gap-x-16 grid-rows-[1fr_auto_auto_1fr] grid-cols-[minmax(0,1fr)_repeat(2,minmax(auto,34rem))_minmax(0,1fr)]">
@@ -118,14 +108,17 @@ unset($_SESSION['premiere_connexion']);
             <!-- Password -->
             <div>
                 <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap">Password</label>
-                <input type="password" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="••••••••••••••••" name="password" />
+
+                <input type="password" autocomplete="<?= $premiere_connexion !== '' ? 'new-password' : 'current-password' ?>" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="••••••••••••••••" name="password" />
             </div>
 
             <!-- Premiére conexion -->
             <?php if ($premiere_connexion !== ''): ?>
-                <p>Première connexion : choisissez votre mot de passe, puis confirmez-le.</p>
-                <label>Confirmer le mot de passe</label>
-                <input type="password" name="password_confirm" />
+                <div class="mt-1 gap-2">
+                    <p class="text-xs ">Première connexion : choisissez votre mot de passe, puis confirmez-le.</p>
+                    <label class="flex min-h-16 items-center py-4 text-[.875rem] font-semibold whitespace-nowrap"">Confirmer le mot de passe</label>
+                    <input type="password" name="password_confirm" class="mt-[.35rem] block w-full rounded-[1px] border border-[#ededed] border-b-[#72767b] bg-white px-2 py-1 text-[#151515] outline-none transition-[border-color] duration-150 ease-in-out focus:border-b-2 focus:border-b-primaire focus:pb-[calc(.25rem-1px)]" placeholder="p.nom" name="nom"></input>
+                </div>
             <?php endif; ?>
 
             <button

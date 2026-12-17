@@ -11,16 +11,8 @@ $adresse = htmlspecialchars($_SERVER['REQUEST_URI'] ?? '/');
     <title>Idem - Page introuvable</title>
     <link href="./css/fonts.php" rel="stylesheet" />
     <!-- cdn tailwindcss 4 -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --color-primaire: #06c;
-            --color-primaire-fonce: #004080;
-            --color-danger: #c9190b;
-            --font-display: 'Idem Display', system-ui, sans-serif;
-            --font-sans: 'Idem Text', system-ui, sans-serif;
-        }
-    </style>
+    <?php include './components/head.php'; ?>
+
 </head>
 
 <body class="grid h-full leading-[normal] bg-[#333] bg-[url(/assets/bg-plain.jpg)] bg-cover bg-top bg-no-repeat gap-x-16 grid-rows-[1fr_auto_auto_1fr] grid-cols-[minmax(0,1fr)_repeat(2,minmax(auto,34rem))_minmax(0,1fr)]">
